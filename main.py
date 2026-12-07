@@ -20,7 +20,7 @@ import pyxel
 
 class App:
     def __init__(self):
-        pyxel.init(160, 120)
+        pyxel.init(800, 800, "Pyxel push")
         
         pyxel.run(self.update, self.draw)
 
