@@ -22,29 +22,32 @@ class World():
         level_data = pd.read_csv(self.level_list[index], header=None, dtype=str)
 
         win_con = int(str(level_data.iloc[0, 0]))
+        width = int(str(level_data.iloc[0, 1]))
 
-        level_world = []
+        level_world = level_data.iloc[1:, :width].copy().reset_index(drop=True).fillna(" ")
+        
 
-        for rows in range(1, len(level_data)):
 
-            row = ""
+        # for rows in range(1, len(level_data)):
 
-            for columns in range(len(level_data.columns)) :
+        #     row = ""
+
+        #     for columns in range(len(level_data.columns)) :
 
                 
-                if pd.isna(level_data.iloc[rows, columns]):
-                    row += "b"
+        #         if pd.isna(level_data.iloc[rows, columns]):
+        #             row += "b"
 
-                else: 
-                    char = str(level_data.iloc[rows, columns])
+        #         else: 
+        #             char = str(level_data.iloc[rows, columns])
 
-                    if char in autorized_chars :
-                        row += char
+        #             if char in autorized_chars :
+        #                 row += char
 
-                    else :
-                        raise KeyError("Forbidden character in the level file.")
+        #             else :
+        #                 raise KeyError("Forbidden character in the level file.")
 
-            level_world.append(row)
+        #     level_world.append(row)
 
         return win_con, level_world
 

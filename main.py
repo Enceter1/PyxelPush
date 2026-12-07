@@ -1,4 +1,11 @@
+# Import libraries
 import pyxel
+import pandas as pd
+
+# Import custom classes
+
+from world import World
+
 
 # Player logic :
 # Player moves in four direction, one tile when an arrow key is just pressed. Before he moves, checks if there is a box in front of him. If it's
@@ -19,16 +26,53 @@ import pyxel
 
 
 class App:
+
+    # ------Base pyxel func--------
     def __init__(self):
         pyxel.init(800, 800, "Pyxel push")
+
+        # -------Objects------
+        world = World()
+
+        # -------Variables-------
+        # --Level--
+        level_index : int
+        level_layout : pd.DataFrame
+        running_level_layout : pd.DataFrame
+        level_wincon : int
+
+        # --Player--
+        current_score : int = 0
+
+        # --Ressources--
+        # "#" = wall, " " = floor, "." = objective, "$" = box, "*" = box on objective, "@" = player, "+" = player on objective
+        level_char_tileset = {
+            "#" : (16, 0),
+            " ": (0, 32),
+            ".": (0, 16),
+            "$": (32, 0),
+            "*": (48, 0),
+            "@": (32,16),
+            "+": (16, 16)
+
+        }
         
+
+
         pyxel.run(self.update, self.draw)
 
     def update(self):
-        self.x = (self.x + 1) % pyxel.width
+        pass
 
     def draw(self):
         pyxel.cls(0)
+
+    # ------Custom func-------
+
+    # --Game logic--
+
+
+    
         
 
 App()
