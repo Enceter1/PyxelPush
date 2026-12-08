@@ -1,52 +1,51 @@
 # Import libraries
 import pyxel
 import pandas as pd
+from enum import Enum
 
 # Import custom classes
 
 from world import World
 
 
-# Player logic :
-# Player moves in four direction, one tile when an arrow key is just pressed. Before he moves, checks if there is a box in front of him. If it's
-# the case, checks if there is empty case in front of the box. If it's the case move both player and box. 
-# 
-# Level import logic :
-# custom Class named level, with const for win conditions (number of boxes), path to the level config (.txt)
-# dictionary char_to_sprite that associates each characters with its sprite location in the world_sprites.pyxres
-# list levels of all level
-# index level_index
-# function level_init(level: int) that take the level config, and create a list current_level 
-
-
-
-
-
-
-
 
 class App:
 
+    # ------Custom classes---------
+    class GameScenes(Enum):           
+        MAIN_MENU = 0
+        MAIN = 0
+
     # ------Base pyxel func--------
     def __init__(self):
-        pyxel.init(800, 800, "Pyxel push")
+        self.window_height = 800
+        self.window_width = 800
+
+        pyxel.init(self.window_width, self.window_height, "Pyxel push")
 
         # -------Objects------
-        world = World()
-
+        self.world = World()
+        
         # -------Variables-------
+        # --Game--
+       
+        self.current_scene = self.GameScenes.MAIN
+
         # --Level--
-        level_index : int
-        level_layout : pd.DataFrame
-        running_level_layout : pd.DataFrame
-        level_wincon : int
+        self.level_index : int = 0
+        self.level_layout : pd.DataFrame
+        self.running_level_layout : pd.DataFrame
+        self.level_wincon : int
+        # Where we start drawing the level
+        self.x_start = 30
+        self.y_start = 30
 
         # --Player--
-        current_score : int = 0
+        self.current_score : int = 0
 
         # --Ressources--
         # "#" = wall, " " = floor, "." = objective, "$" = box, "*" = box on objective, "@" = player, "+" = player on objective
-        level_char_tileset = {
+        self.level_char_tileset = {
             "#" : (16, 0),
             " ": (0, 32),
             ".": (0, 16),
@@ -56,13 +55,23 @@ class App:
             "+": (16, 16)
 
         }
+
+        self.tilemaps = {
+            "MAIN_BACKGROUND" : 0
+        }
         
 
 
         pyxel.run(self.update, self.draw)
 
     def update(self):
-        pass
+        match self.current_scene:
+
+            case self.GameScenes.MAIN_MENU:
+                pass
+
+            case self.GameScenes.MAIN :
+                pass
 
     def draw(self):
         pyxel.cls(0)
@@ -70,6 +79,45 @@ class App:
     # ------Custom func-------
 
     # --Game logic--
+    def level_init(self, level):
+        self.level_wincon, self.level_layout = self.world.get_level(level)
+
+        self.running_level_layout = self.level_layout
+
+        self.current_score = 0
+
+
+    # --Draw logic--
+
+    def draw_scene(self, scene):
+        match scene:
+
+            case self.GameScenes.MAIN_MENU:
+                pass
+
+            case self.GameScenes.MAIN:
+                self.draw_main()
+    
+
+    
+    def draw_main(self):
+        # Draw background
+        pyxel.bltm(0,0, self.tilemaps["MAIN_BACKGROUND"], 0, 0, self.window_width, self.window_height)
+
+        # Draw map
+        sprite_size = 16
+
+        for rows in range(len(self.running_level_layout)):
+
+            for col in range(len(self.running_level_layout)):
+
+                if col in self.level_char_tileset:
+                    u, v = self.level_char_tileset[col]
+                    pyxel.blt(self.x_start + col * sprite_size, self.y_start + rows * sprite_size, 0, u, v, sprite_size, sprite_size)
+
+
+
+
 
 
     
