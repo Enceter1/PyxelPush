@@ -15,6 +15,8 @@ class World():
             if file.is_file() and file.suffix.lower() == ".txt" :
                 self.level_list.append(file)
 
+    def get_total_level(self):
+        return len(self.level_list)
 
     def get_level(self, index: int):
 
@@ -25,29 +27,6 @@ class World():
         width = int(str(level_data.iloc[0, 1]))
 
         level_world = level_data.iloc[1:, :width].copy().reset_index(drop=True).fillna(" ")
-        
-
-
-        # for rows in range(1, len(level_data)):
-
-        #     row = ""
-
-        #     for columns in range(len(level_data.columns)) :
-
-                
-        #         if pd.isna(level_data.iloc[rows, columns]):
-        #             row += "b"
-
-        #         else: 
-        #             char = str(level_data.iloc[rows, columns])
-
-        #             if char in autorized_chars :
-        #                 row += char
-
-        #             else :
-        #                 raise KeyError("Forbidden character in the level file.")
-
-        #     level_world.append(row)
 
         return win_con, level_world
 
