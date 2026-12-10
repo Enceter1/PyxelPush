@@ -20,15 +20,15 @@ class World():
 
     def get_level(self, index: int):
 
-        autorized_chars = ("#", ".", "$", "@")
+        
         level_data = pd.read_csv(self.level_list[index], header=None, dtype=str)
 
-        win_con = int(str(level_data.iloc[0, 0]))
-        width = int(str(level_data.iloc[0, 1]))
+        meta = level_data.iloc[0]
+        #width = int(str(level_data.iloc[0, 1]))
 
-        level_world = level_data.iloc[1:, :width].copy().reset_index(drop=True).fillna(" ")
+        level_world = level_data.iloc[1:, :].copy().reset_index(drop=True).fillna(" ")
 
-        return win_con, level_world
+        return meta, level_world
 
 world_class = World
 
