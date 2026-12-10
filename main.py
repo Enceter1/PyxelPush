@@ -216,7 +216,7 @@ class App:
 
                 cell_to_move_box =  (player_position[0] + dir_cell[0] * 2, player_position[1] + dir_cell[1] * 2)
 
-                if str(self.running_level_layout.iloc[cell_to_move_box]) == "#" or str(self.running_level_layout.iloc[cell_to_move_box]) == "#":
+                if str(self.running_level_layout.iloc[cell_to_move_box]) == "#" or str(self.running_level_layout.iloc[cell_to_move_box]) == "$" or str(self.running_level_layout.iloc[cell_to_move_box]) == "*":
                     self.move_fail()
 
                 else :
